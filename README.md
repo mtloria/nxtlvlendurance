@@ -21,16 +21,22 @@ npm run preview  # serve the production build
 | Coaches | `src/content/coaches/*.md` (the file name becomes the URL) |
 | Coach photos | `src/assets/coaches/` |
 | Race schedule | `src/data/races.ts` |
+| Race season label and note | top of `src/data/races.ts` |
 | Services | `src/data/services.ts` |
+| FAQ | `src/data/faq.ts` |
+| Testimonials (section appears once there is one) | `src/data/testimonials.ts` |
 | Sponsors | `src/data/sponsors.ts` |
-| Email, social links, menu | `src/config.ts` |
+| Email, social links, menu, main button | `src/config.ts` |
+| Colors and spacing | top of `src/styles/global.css` |
+| Home page numbers and reasons | top of `src/pages/index.astro` |
+| Link preview image | `public/og-image.jpg` (1200 × 630) |
 
 ### Add a coach
 
-1. Put two photos in `src/assets/coaches/`: one for the bio page and one for the card.
+1. Put a portrait in `src/assets/coaches/`. It is cropped to 4:5; set `photoFocus` if the face is off center.
 2. Copy an existing file in `src/content/coaches/` and edit it. `role` must be `Head Coach` or `Coach`, and `order` sets the position.
 
-The bio page, coach listings, and contact form are created automatically. Images are resized and converted to WebP at build time, so full-size photos are fine.
+The bio page, coach listings, coach count, and contact form are created automatically. Images are resized and converted to WebP at build time, so full-size photos are fine.
 
 ## Deploy
 

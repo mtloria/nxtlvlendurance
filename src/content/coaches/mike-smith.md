@@ -2,9 +2,14 @@
 name: Mike Smith
 order: 6
 role: Coach
-credentials: "USAT Level I Certified Coach | NXT LVL Endurance"
+certification: "USAT Level I"
+summary: "Went from couch to Ironman with a busy job and young family, and helps everyday athletes do the same."
+highlights:
+  - "Ironman finisher"
+  - "USAT Age Group Nationals qualifier"
+  - "Former personal trainer"
 photo: ../../assets/coaches/mike-smith.jpg
-cardPhoto: ../../assets/coaches/mike-smith-card.png
+photoFocus: 52% 20%
 instagram:
   handle: "@nxtlvl_coachmike"
   url: https://www.instagram.com/nxtlvl_coachmike/

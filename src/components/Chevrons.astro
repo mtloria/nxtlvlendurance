@@ -1,0 +1,20 @@
+---
+/** The dotted chevrons from the logo. `lit` fills that many from the bottom up; the rest stay faint. */
+interface Props {
+  count?: number;
+  lit?: number;
+  class?: string;
+}
+const { count = 4, lit = count, class: className } = Astro.props;
+const columns = [-3, -2, -1, 0, 1, 2, 3];
+---
+
+<svg class={className} viewBox={`0 0 30 ${count * 17.3 - 1}`} fill="currentColor" aria-hidden="true">
+  {Array.from({ length: count }, (_, row) => (
+    <g opacity={count - row <= lit ? 1 : 0.22} style={`--i:${count - 1 - row}`}>
+      {[0, 4.9].flatMap((dy) =>
+        columns.map((x) => <circle cx={15 + x * 4.34} cy={(2.1 + row * 17.3 + dy + Math.abs(x) * 2.28).toFixed(2)} r="1.95" />),
+      )}
+    </g>
+  ))}
+</svg>

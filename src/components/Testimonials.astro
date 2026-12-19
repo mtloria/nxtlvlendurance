@@ -1,0 +1,33 @@
+---
+import { testimonials } from '../data/testimonials';
+---
+
+{testimonials.length > 0 && (
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>From our athletes</h2></div>
+      <ul>
+        {testimonials.map(({ quote, name, detail }) => (
+          <li>
+            <blockquote>{quote}</blockquote>
+            <p><strong>{name}</strong>{detail && <><br />{detail}</>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 40px;
+    list-style: none;
+  }
+  blockquote {
+    margin-bottom: 18px;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+</style>

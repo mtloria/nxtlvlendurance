@@ -15,43 +15,22 @@ import rip from '../assets/sponsors/rip-cold-brew.png';
 import cervelo from '../assets/sponsors/cervelo.png';
 import zipp from '../assets/sponsors/zipp.png';
 
-/** `width` is the logo's desktop display width in px. */
-export const sponsorTiers = [
-  {
-    label: 'Level 1',
-    logos: [
-      { name: 'Buffalo Building Better', image: buffalo, width: 111 },
-      { name: 'SueDistractedDriver.com', image: sueDistractedDriver, width: 197 },
-      { name: 'Johnson Lawrence Walker Insurance Agency', image: jlw, width: 170 },
-      { name: 'Corrugated Partners Group', image: corrugated, width: 211 },
-    ],
-  },
-  {
-    label: 'Level 2',
-    logos: [
-      { name: 'Steve & Iris Linder Trust', image: linderTrust, width: 245 },
-      { name: 'GNG Trust', image: gngTrust, width: 176 },
-      { name: 'Meineke', image: meineke, width: 289 },
-    ],
-  },
-  {
-    label: 'Level 3',
-    logos: [
-      { name: 'Indiana Oral & Maxillofacial Surgery Associates', image: indianaOral, width: 201 },
-      { name: 'White River Endodontics', image: whiteRiver, width: 164 },
-      { name: 'RDN Performance', image: rdn, width: 78 },
-      { name: 'Restoration Health', image: restoration, width: 128 },
-      { name: 'WMP Financial Group', image: wmp, width: 104 },
-    ],
-  },
-  {
-    // The WordPress site labels this last row "Level 1" again.
-    label: 'Level 1',
-    logos: [
-      { name: 'Tempo Sports Rehab', image: tempo, width: 108 },
-      { name: 'RIP Cold Brew', image: rip, width: 228 },
-      { name: 'Cervélo', image: cervelo, width: 174 },
-      { name: 'Zipp', image: zipp, width: 176 },
-    ],
-  },
+/** In sponsorship-level order. `width` is the display width in px. */
+export const sponsors = [
+  { name: 'Buffalo Building Better', image: buffalo, width: 111 },
+  { name: 'SueDistractedDriver.com', image: sueDistractedDriver, width: 197 },
+  { name: 'Johnson Lawrence Walker Insurance Agency', image: jlw, width: 150 },
+  { name: 'Corrugated Partners Group', image: corrugated, width: 200 },
+  { name: 'Steve & Iris Linder Trust', image: linderTrust, width: 180 },
+  { name: 'GNG Trust', image: gngTrust, width: 110 },
+  { name: 'Meineke', image: meineke, width: 180 },
+  { name: 'Indiana Oral & Maxillofacial Surgery Associates', image: indianaOral, width: 180 },
+  { name: 'White River Endodontics', image: whiteRiver, width: 164 },
+  { name: 'RDN Performance', image: rdn, width: 84 },
+  { name: 'Restoration Health', image: restoration, width: 120 },
+  { name: 'WMP Financial Group', image: wmp, width: 104 },
+  { name: 'Tempo Sports Rehab', image: tempo, width: 92 },
+  { name: 'RIP Cold Brew', image: rip, width: 180 },
+  { name: 'Cervélo', image: cervelo, width: 150 },
+  { name: 'Zipp', image: zipp, width: 150 },
 ];

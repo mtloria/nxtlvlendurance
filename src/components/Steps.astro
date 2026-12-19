@@ -1,0 +1,51 @@
+---
+import Chevrons from './Chevrons.astro';
+
+const steps = [
+  { title: 'Tell us your goal', text: 'Send a short message to the team, or straight to a coach you like the look of.' },
+  { title: 'Talk it through', text: 'We’ll get back to you, learn about your goals and your week, and find the right coach and plan.' },
+  { title: 'Train with purpose', text: 'Follow a plan built around your life, with a coach and a team behind you all the way to race day.' },
+];
+---
+
+<ol>
+  {steps.map(({ title, text }, i) => (
+    <li>
+      <Chevrons count={3} lit={i + 1} />
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(32px, 4vw, 72px);
+    list-style: none;
+  }
+  li > :global(svg) {
+    width: 58px;
+    margin-bottom: 26px;
+    color: var(--violet);
+  }
+  h3 {
+    margin-bottom: 10px;
+  }
+  @media (max-width: 767px) {
+    ol {
+      grid-template-columns: 1fr;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      column-gap: 24px;
+    }
+    li > :global(svg) {
+      grid-row: span 2;
+      width: 48px;
+      margin: 0;
+    }
+  }
+</style>

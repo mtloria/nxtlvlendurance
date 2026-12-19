@@ -1,230 +1,135 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import { raceCategories } from '../data/races';
+import PageHero from '../components/PageHero.astro';
+import ContactBand from '../components/ContactBand.astro';
+import raceMorning from '../assets/photos/race-morning.jpg';
+import { raceCategories, season, seasonNote } from '../data/races';
 import { site } from '../config';
 ---
 
 <Layout
-  title="Race Schedule"
-  description="The NXT LVL Endurance race schedule: national, regional, and local races, marathons, Ironman, and team camp."
+  title={`${season} race schedule`}
+  description="Where Team NXT LVL races: national, regional and local races, marathons, Ironman events and team camp."
 >
-  <Hero title="Race Schedule" />
-  <section class="container">
-    <div class="intro">
-      <p class="brush">Schedule</p>
-      <h2 class="display">Race Schedule</h2>
-      <p>
-        Please be sure to download the <a href={site.spond}>SPOND App</a>. By clicking the link it will give you the access code. You
-        can also download the app on your phone. It makes it super easy to RSVP to our group runs and upcoming events like group runs,
-        workouts, and races. It is a great way for us to know who is going to what.
+  <PageHero
+    title="Race with the team"
+    lead="Race what you’re excited about. These are the events where you’ll find plenty of NXT LVL teammates on the course."
+    image={raceMorning}
+    alt="NXT LVL athlete smiling before dawn on race morning"
+    focus="50% 12%"
+  />
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>{season} schedule</h2>
+      {seasonNote && <p class="lead">{seasonNote}</p>}
+      <p class="lead">
+        Team members: join us on the <a class="text-link" href={site.spond}>Spond app</a> to RSVP for group runs, workouts and races. The
+        link includes the access code.
       </p>
     </div>
 
-    <race-tabs>
-      <div class="tabs" aria-label="Race categories">
-        {raceCategories.map(({ id, label }) => <a href={`#${id}`} id={`tab-${id}`}>{label}</a>)}
-      </div>
-      {raceCategories.map(({ id, label, intro, tables }) => (
-        <div class="panel" id={id}>
-          <h3 class="visually-hidden">{label}</h3>
-          {intro && <p class="panel-intro">{intro}</p>}
-          {tables.map(({ heading, nameLabel = 'Race & Website', races, note }) => (
-            <>
+    <nav aria-label="Race categories">
+      <ul class="jump">{raceCategories.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    {raceCategories.map(({ id, label, intro, tables }) => (
+      <section class="category" id={id} aria-labelledby={`${id}-title`}>
+        <div>
+          <h3 id={`${id}-title`}>{label}</h3>
+          {intro && <p>{intro}</p>}
+        </div>
+        <div class="lists">
+          {tables.map(({ heading, races, note }) => (
+            <div>
               {heading && <h4>{heading}</h4>}
-              <table>
-                <thead>
-                  <tr><th scope="col">{nameLabel}</th><th scope="col">Date</th><th><span class="visually-hidden">Link</span></th></tr>
-                </thead>
-                <tbody>
-                  {races.map(({ name, date, url }) => (
-                    <tr>
-                      <td class="name">{url ? <a href={url}>{name}</a> : name}</td>
-                      <td class="date">{date}</td>
-                      <td class="more">{url && <a href={url} aria-label={`See more about ${name}`}>See More</a>}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ul>
+                {races.map(({ name, date, url }) => (
+                  <li><a href={url}><strong>{name}</strong><span>{date}</span></a></li>
+                ))}
+              </ul>
               {note && <p class="note">{note}</p>}
-            </>
+            </div>
           ))}
         </div>
-      ))}
-    </race-tabs>
+      </section>
+    ))}
   </section>
+  <ContactBand />
 </Layout>
 
 <style>
-  section {
-    max-width: 1226px;
-    padding-block: 150px 40px;
+  ul {
+    list-style: none;
   }
-  .intro {
-    max-width: 920px;
-    margin: 0 auto 60px;
-    text-align: center;
-  }
-  .intro > p:last-child {
-    margin-top: 20px;
-  }
-  .tabs {
+  .jump {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 10px;
-    margin-bottom: 20px;
-    scroll-margin-top: 20px;
   }
-  .tabs a {
-    padding: 14px 35px;
-    border-radius: 50px;
-    background: var(--c-panel);
-    font: 700 12px/20px var(--f-card);
+  .jump a {
+    display: block;
+    padding: 10px 20px;
+    border: 1.5px solid var(--violet);
+    border-radius: 999px;
+    color: var(--violet);
+    font-weight: 650;
     text-decoration: none;
   }
-  .tabs a:hover,
-  .tabs a[aria-selected='true'] {
-    background: var(--c-tab-active);
+  .jump a:hover {
+    background: var(--violet);
+    color: #fff;
   }
-  .panel {
-    margin-bottom: 40px;
+  .category {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 24px clamp(32px, 6vw, 96px);
+    padding-top: clamp(48px, 6vw, 80px);
   }
-  .panel-intro {
-    max-width: 1000px;
-    margin: 0 auto 20px;
-    text-align: center;
+  .category h3 {
+    margin-bottom: 14px;
+    font-size: clamp(26px, 2.8vw, 38px);
+  }
+  .lists {
+    display: grid;
+    gap: 36px;
   }
   h4 {
-    margin: 32px 0 14px;
-    font: 700 28px/1.2 var(--f-display);
-    text-transform: uppercase;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: var(--f-card);
-    font-weight: 700;
-    text-align: left;
-    text-transform: uppercase;
-  }
-  th {
-    padding: 7px 10px;
-    background: #9b9b9b;
-    font-size: 15px;
-    font-weight: 900;
-  }
-  td {
-    padding: 30px 10px;
-    border-bottom: 20px solid #fff;
-    background: var(--c-panel);
-  }
-  .name {
-    width: 34%;
+    margin-bottom: 4px;
     font-size: 18px;
+    color: var(--violet);
   }
-  .name a {
+  .lists li {
+    border-bottom: 1px solid var(--line);
+  }
+  .lists a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
+    padding-block: 18px;
     text-decoration: none;
   }
-  .date {
-    font-size: 13px;
+  .lists strong {
+    font-size: 20px;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
-  .more {
-    text-align: right;
-  }
-  .more a {
-    display: inline-block;
-    padding: 8px 24px;
-    border-radius: 50px;
-    background: #555;
-    color: #fff;
-    font: 400 12px/20px var(--f-ui);
-    text-decoration: none;
-    text-transform: none;
-    white-space: nowrap;
-  }
-  .more a:hover {
-    background: var(--c-primary);
+  .lists a:hover strong {
+    color: var(--violet);
+    text-decoration-color: currentColor;
   }
   .note {
-    font-weight: 600;
+    margin-top: 16px;
+    color: var(--muted);
   }
-  @media (max-width: 767px) {
-    section {
-      padding-top: 50px;
-    }
-    .tabs a {
-      padding: 12px 18px;
-    }
-    td {
-      padding: 18px 8px;
-      border-bottom-width: 10px;
-    }
-    .name {
-      width: 42%;
-      font-size: 15px;
-    }
-    .more a {
-      padding: 8px 12px;
+  @media (max-width: 899px) {
+    .category {
+      grid-template-columns: 1fr;
     }
   }
 </style>
-
-<script>
-  // Without JavaScript the links simply jump to each category, all shown in full.
-  class RaceTabs extends HTMLElement {
-    connectedCallback() {
-      const list = this.querySelector('.tabs')!;
-      const tabs = [...list.querySelectorAll<HTMLAnchorElement>('a')];
-      const panelOf = (tab: HTMLAnchorElement) => document.getElementById(tab.hash.slice(1))!;
-
-      const select = (tab: HTMLAnchorElement) => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.setAttribute('aria-selected', String(active));
-          t.tabIndex = active ? 0 : -1;
-          panelOf(t).hidden = !active;
-        });
-      };
-      const fromHash = () => tabs.find((t) => t.hash === location.hash);
-
-      list.setAttribute('role', 'tablist');
-      tabs.forEach((tab, i) => {
-        const panel = panelOf(tab);
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-controls', panel.id);
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('aria-labelledby', tab.id);
-        tab.addEventListener('click', (e) => {
-          e.preventDefault();
-          history.replaceState(null, '', tab.hash);
-          select(tab);
-        });
-        tab.addEventListener('keydown', (e) => {
-          const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-          if (e.key === ' ') {
-            e.preventDefault();
-            tab.click();
-          } else if (step) {
-            e.preventDefault();
-            const next = tabs[(i + step + tabs.length) % tabs.length];
-            next.click();
-            next.focus();
-          }
-        });
-      });
-
-      const initial = fromHash();
-      select(initial ?? tabs[0]);
-      if (initial) list.scrollIntoView();
-      window.addEventListener('hashchange', () => {
-        const tab = fromHash();
-        if (tab) {
-          select(tab);
-          list.scrollIntoView();
-        }
-      });
-    }
-  }
-  customElements.define('race-tabs', RaceTabs);
-</script>

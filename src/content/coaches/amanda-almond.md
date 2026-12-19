@@ -2,9 +2,14 @@
 name: Amanda Almond
 order: 2
 role: Head Coach
-credentials: "USAT Level 2E Certified Coach | Co-Founder NXT LVL Endurance | Mentor Coach"
+certification: "USAT Level IIe · Co-founder · Mentor coach"
+summary: "Science-based training with an individualized, whole-life approach to getting stronger and faster."
+highlights:
+  - "Top American in her age group at the 2023 Ironman World Championship"
+  - "Overall Ironman 70.3 win"
+  - "NSCA strength and conditioning specialist"
 photo: ../../assets/coaches/amanda-almond.jpg
-cardPhoto: ../../assets/coaches/amanda-almond-card.webp
+photoFocus: 40% 10%
 instagram:
   handle: "@a_fitt_almond"
   url: https://www.instagram.com/a_fitt_almond/

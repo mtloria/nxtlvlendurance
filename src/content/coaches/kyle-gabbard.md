@@ -2,8 +2,14 @@
 name: Kyle Gabbard
 order: 7
 role: Coach
+certification: "USAT Level I · Pro triathlete"
+summary: "Focuses on patience, long-term development and injury prevention, so training stays a positive part of life."
+highlights:
+  - "Races as a professional"
+  - "Five full Ironmans and nine 70.3s"
+  - "Multiple-time Ironman World Championship qualifier"
 photo: ../../assets/coaches/kyle-gabbard.jpg
-cardPhoto: ../../assets/coaches/kyle-gabbard-card.png
+photoFocus: 50% 30%
 instagram:
   handle: "@kylegabbardtri"
   url: https://www.instagram.com/kylegabbardtri/

@@ -1,12 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import CoachesSection from '../components/CoachesSection.astro';
+import PageHero from '../components/PageHero.astro';
+import CoachGrid from '../components/CoachGrid.astro';
+import ContactBand from '../components/ContactBand.astro';
 ---
 
-<Layout title="Coaches" description="Meet the NXT LVL Endurance coaching team: USAT certified triathlon and endurance coaches.">
-  <Hero title="Coaches" size="short" />
-  <CoachesSection
-    intro="We value education, collaboration, and the pursuit of the highest level of coaching interaction to maximize our impact and set us apart as well as to provide an example to our athletes."
+<Layout title="Meet the coaches" description="Meet the NXT LVL Endurance coaches. Every coach is USAT certified and races too. Find your fit and message them directly.">
+  <PageHero
+    title="Find your coach"
+    lead="We value education, collaboration and the highest level of coaching, and we hold ourselves to the same standard we set for our athletes. Message any coach directly from their page."
   />
+  <section class="section wrap">
+    <h2 class="visually-hidden">All coaches</h2>
+    <CoachGrid />
+  </section>
+  <ContactBand />
 </Layout>

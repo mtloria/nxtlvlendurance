@@ -2,9 +2,14 @@
 name: Chris Arnold
 order: 3
 role: Head Coach
-credentials: "USAT Level II Certified Coach | Co-Founder NXT LVL Endurance | Mentor Coach"
-photo: ../../assets/coaches/chris-arnold.webp
-cardPhoto: ../../assets/coaches/chris-arnold-card.webp
+certification: "USAT Level II · Co-founder · Mentor coach"
+summary: "Has guided athletes of every level, from first-time finishers to Kona and Boston qualifiers."
+highlights:
+  - "Coached 6 Ironman World Championship qualifiers"
+  - "Coached 10+ Ironman 70.3 World Championship qualifiers"
+  - "Ironman World Championship finisher"
+photo: ../../assets/coaches/chris-arnold.jpg
+photoFocus: 50% 12%
 instagram:
   handle: "@nxtlvl_coachchris"
   url: https://www.instagram.com/nxtlvl_coachchris/

@@ -1,15 +1,49 @@
-import multisport from '../assets/services/multisport.png';
-import singleSport from '../assets/services/single-sport.png';
-import racePlans from '../assets/services/race-plans.png';
-import team from '../assets/services/team.png';
-import camp from '../assets/services/camp.png';
-import trainingDays from '../assets/services/training-days.png';
+import finish from '../assets/photos/finish.jpg';
+import run from '../assets/photos/run.jpg';
+import nightFinish from '../assets/photos/night-finish.jpg';
 
-export const services = [
-  { title: 'Multisport Coaching', image: multisport, text: 'Individualized coaching tailored to your schedule and goals.' },
-  { title: 'Single Sport Coaching', image: singleSport, text: 'One sport coaching and strength training tailored to your schedule and goals.' },
-  { title: 'Team Race Plans', image: racePlans, text: 'Pre-made plan for one of our team races that includes a monthly group call with a coach.' },
-  { title: 'Team NXT LVL', image: team, text: 'Join our team and get access to supported group workouts, camps, gear, race support, and discounts.' },
-  { title: 'Team Camp', image: camp, text: 'A big training event with learning opportunities to grow and connect with your fellow athletes.' },
-  { title: 'Supported Training Days', image: trainingDays, text: 'Join one of our big supported workout days for a small fee.' },
+/** `id` goes in the link to the contact form, which then preselects that service. */
+export const coachingServices = [
+  {
+    id: 'multisport',
+    title: 'Multisport coaching',
+    text: 'Individualized swim, bike, run and strength coaching tailored to your schedule and goals.',
+    image: finish,
+    alt: 'NXT LVL athlete celebrating in the rain in front of a cheering crowd at an Ironman race',
+    focus: '50% 45%',
+  },
+  {
+    id: 'single-sport',
+    title: 'Single sport coaching',
+    text: 'Coaching for one sport, plus strength training, tailored to your schedule and goals.',
+    image: run,
+    alt: 'NXT LVL runner smiling mid-race',
+    focus: '45% 15%',
+  },
+  {
+    id: 'race-plan',
+    title: 'Team race plans',
+    text: 'A pre-made plan for one of our team races, with a monthly group call with a coach.',
+    image: nightFinish,
+    alt: 'NXT LVL athlete running toward the finish line at night',
+    focus: '50% 25%',
+  },
+];
+
+export const teamServices = [
+  {
+    id: 'team',
+    title: 'Team NXT LVL',
+    text: 'Supported group workouts, camps, gear, race support and discounts.',
+  },
+  {
+    id: 'camp',
+    title: 'Team camp',
+    text: 'A big training event where you learn, grow and connect with fellow athletes.',
+  },
+  {
+    id: 'training-day',
+    title: 'Supported training days',
+    text: 'Join one of our big supported workout days for a small fee.',
+  },
 ];

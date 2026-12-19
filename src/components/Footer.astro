@@ -1,51 +1,92 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-black.svg';
+import logo from '../assets/brand/logo-white.svg';
 import SocialLinks from './SocialLinks.astro';
-import { site } from '../config';
+import { cta, nav, site } from '../config';
+import { sponsors } from '../data/sponsors';
 ---
 
 <footer>
-  <div class="container">
-    <a href="/"><Image src={logo} alt={site.name} width={190} height={67} /></a>
-    <div>
-      <h2>Social Media</h2>
-      <div class="social"><SocialLinks /></div>
-      <p>© {new Date().getFullYear()} NXT LVL All Rights Reserved</p>
+  <div class="wrap">
+    <section aria-labelledby="sponsors-title">
+      <h2 id="sponsors-title">Backed by our sponsors</h2>
+      <ul class="logos">
+        {sponsors.map(({ name, image, width }) => (
+          <li style={`--w:${width}px`}><Image src={image} alt={name} /></li>
+        ))}
+      </ul>
+    </section>
+    <div class="base">
+      <div>
+        <a class="logo" href="/"><Image src={logo} alt={`${site.name} home`} width={190} height={67} /></a>
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <nav aria-label="Footer">
+        <ul>{[...nav, cta].map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+      <SocialLinks />
     </div>
+    <p class="legal">© {new Date().getFullYear()} {site.name}</p>
   </div>
 </footer>
 
 <style>
   footer {
-    padding: 50px 0;
+    padding-block: clamp(56px, 7vw, 96px) 36px;
+    background: var(--ink);
+    color: #fff;
   }
-  .container {
+  h2 {
+    margin-bottom: 36px;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 34px 48px;
+    list-style: none;
+  }
+  .logos li {
+    width: calc(var(--w) * 0.82);
+  }
+  .logos img {
+    width: 100%;
+    height: auto;
+  }
+  .base {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 30px;
-    max-width: 990px;
+    gap: 36px 64px;
+    margin-top: clamp(56px, 7vw, 96px);
   }
-  h2 {
-    font-size: 14px;
+  .email {
+    display: inline-block;
+    margin-top: 18px;
+    padding-block: 8px;
+    text-underline-offset: 4px;
   }
-  .social {
-    margin: 14px 0;
-    color: var(--c-primary);
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    list-style: none;
   }
-  p {
-    font-size: 14px;
+  nav a {
+    display: block;
+    padding-block: 10px;
+    font-weight: 600;
+    text-decoration: none;
   }
-  @media (max-width: 767px) {
-    .container {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .social {
-      display: grid;
-      justify-content: center;
-    }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .legal {
+    margin-top: 48px;
+    font-size: 15px;
+    color: var(--lilac);
   }
 </style>

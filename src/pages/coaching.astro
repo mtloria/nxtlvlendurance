@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Services from '../components/Services.astro';
+import Steps from '../components/Steps.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Faq from '../components/Faq.astro';
+import marathon from '../assets/photos/marathon.jpg';
+import { cta } from '../config';
+---
+
+<Layout
+  title="Triathlon and running coaching"
+  description="Multisport coaching, single sport coaching, team race plans, camps and supported training days with NXT LVL Endurance."
+>
+  <PageHero
+    title="Coaching that fits your life"
+    lead="Consistency and patience beat extremes. Choose the level of support that suits you, and we’ll build from there."
+    image={marathon}
+    alt="NXT LVL runner smiling in a marathon pack"
+    focus="50% 35%"
+  >
+    <a class="btn" href={cta.href}>{cta.label}</a>
+  </PageHero>
+  <section class="section wrap">
+    <div class="head"><h2>Choose your support</h2></div>
+    <Services />
+  </section>
+  <section class="section wrap steps">
+    <div class="head"><h2>How it works</h2></div>
+    <Steps />
+  </section>
+  <Faq />
+  <ContactBand />
+</Layout>
+
+<style>
+  .steps {
+    padding-top: 0;
+  }
+</style>

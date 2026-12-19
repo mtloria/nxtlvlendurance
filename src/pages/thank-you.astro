@@ -1,16 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
-<Layout title="Thank You" noindex>
-  <Hero title="Thank You" size="short" />
-  <p>Your message has been sent. We’ll be in touch soon. <a href="/">Back to home</a></p>
+<Layout title="Thanks, we’ve got it" noindex>
+  <PageHero title="Thanks, we’ve got it" lead="Your message is on its way. Someone from NXT LVL will be in touch soon.">
+    <div class="actions">
+      <a class="btn" href="/">Go to the home page</a>
+      <a class="btn ghost" href="/coaches/">Meet the coaches</a>
+    </div>
+  </PageHero>
 </Layout>
-
-<style>
-  p {
-    padding: 40px 20px;
-    text-align: center;
-  }
-</style>

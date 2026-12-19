@@ -6,70 +6,49 @@ interface Props {
   coach: CollectionEntry<'coaches'>;
 }
 const { coach } = Astro.props;
-const { name, role, cardPhoto } = coach.data;
+const { name, certification, summary, photo, photoFocus } = coach.data;
 ---
 
-<a class:list={['card', { head: role === 'Head Coach' }]} href={`/${coach.id}/`}>
-  <Image class="photo" src={cardPhoto} alt="" width={300} height={role === 'Head Coach' ? 438 : 336} densities={[1, 2]} />
+<a href={`/${coach.id}/`}>
+  <div class="frame">
+    <Image src={photo} alt="" width={620} layout="constrained" sizes="(min-width: 1100px) 25vw, (min-width: 600px) 45vw, 92vw" style={`object-position:${photoFocus}`} />
+  </div>
   <h3>{name}</h3>
-  <p>{role}</p>
+  <p class="cert">{certification}</p>
+  <p>{summary}</p>
 </a>
 
 <style>
-  .card {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    padding: 0 17px 18px;
-    text-align: center;
+  a {
+    display: block;
     text-decoration: none;
   }
-  .card::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 125px 0 0;
-    border-radius: 16px;
-    background: #fff;
+  .frame {
+    overflow: hidden;
+    margin-bottom: 18px;
+    border-radius: var(--radius);
+    background: var(--line);
   }
-  .card :global(.photo) {
-    display: block;
+  img {
     width: 100%;
     height: auto;
-    border-radius: 10px;
-    transition: transform 0.3s;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .head {
-    padding-inline: 8.3%;
+  a:hover img {
+    transform: scale(1.04);
   }
-  .head :global(.photo) {
-    aspect-ratio: 288 / 345;
-    object-fit: contain;
-    background: #f4f4f4;
+  a:hover h3 {
+    color: var(--violet);
   }
-  .card:hover :global(.photo) {
-    transform: translateY(-6px);
-  }
-  h3 {
-    margin-top: 20px;
-    font: 300 17px/22px var(--f-card);
-  }
-  .head h3 {
-    font-size: 20px;
-    line-height: 25px;
-  }
-  .head h3::before {
-    content: '';
-    display: block;
-    width: 50px;
-    height: 5px;
-    margin: -21px auto 18px;
-    border-radius: 2px;
-    background: var(--c-primary);
+  .cert {
+    margin: 6px 0 8px;
+    font-weight: 650;
+    color: var(--violet);
   }
   p {
-    font: 400 14px/25px var(--f-ui);
-    color: var(--c-muted);
+    font-size: 16px;
+    line-height: 1.5;
   }
 </style>

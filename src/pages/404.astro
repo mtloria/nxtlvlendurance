@@ -1,16 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
-<Layout title="Page Not Found" noindex>
-  <Hero title="Page Not Found" size="short" />
-  <p>Sorry, we couldn’t find that page. <a href="/">Back to home</a></p>
+<Layout title="We lost the course markings" noindex>
+  <PageHero title="We lost the course markings" lead="That page doesn’t exist, but the rest of the site does.">
+    <div class="actions">
+      <a class="btn" href="/">Go to the home page</a>
+      <a class="btn ghost" href="/coaches/">Meet the coaches</a>
+    </div>
+  </PageHero>
 </Layout>
-
-<style>
-  p {
-    padding: 40px 20px;
-    text-align: center;
-  }
-</style>

@@ -9,9 +9,13 @@ const coaches = defineCollection({
       name: z.string(),
       order: z.number(),
       role: z.enum(['Head Coach', 'Coach']),
-      credentials: z.string().optional(),
+      certification: z.string(),
+      /** One sentence that helps a visitor decide if this coach suits them */
+      summary: z.string(),
+      highlights: z.array(z.string()).max(4),
       photo: image(),
-      cardPhoto: image(),
+      /** CSS object-position, so the face stays in frame when the photo is cropped */
+      photoFocus: z.string().default('50% 20%'),
       instagram: z.object({ handle: z.string(), url: z.url() }).optional(),
     }),
 });
