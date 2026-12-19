@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import bg from '../assets/backgrounds/sponsors.jpg';
+import edge from '../assets/backgrounds/brush-edge.png';
+import ScriptHeading from './ScriptHeading.astro';
+import { sponsorTiers } from '../data/sponsors';
+---
+
+<section class="has-bg">
+  <Image class="bg" src={bg} alt="" layout="full-width" />
+  <Image class="edge top" src={edge} alt="" layout="full-width" />
+  <div class="container">
+    <ScriptHeading text="Our Sponsors" />
+    {sponsorTiers.map(({ label, logos }, i) => (
+      <div class="tier">
+        <h3 style={`--size:${50 - i * 5}px`}>{label}<span>Sponsors</span></h3>
+        <ul>
+          {logos.map(({ name, image, width }) => (
+            <li style={`--w:${width}`}><Image src={image} alt={name} /></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <Image class="edge" src={edge} alt="" layout="full-width" />
+</section>
+
+<style>
+  section {
+    padding: 125px 0 120px;
+    background: #1c1c1c;
+    color: #fff;
+  }
+  section > :global(.edge) {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: auto;
+  }
+  section > :global(.top) {
+    inset: -1px 0 auto;
+    transform: rotate(180deg);
+  }
+  .tier {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    align-items: center;
+    margin-top: 50px;
+  }
+  h3 {
+    font: 700 var(--size) / 1 var(--f-display);
+    text-transform: uppercase;
+  }
+  h3 span {
+    display: block;
+    padding-left: 8px;
+  }
+  ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    list-style: none;
+  }
+  li {
+    flex: 0 1 calc(var(--w) * 1px);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 1023px) {
+    .tier {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: center;
+    }
+    h3 span {
+      padding: 0;
+    }
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px 36px;
+    }
+    li {
+      flex-basis: calc(var(--w) * 0.85px);
+    }
+  }
+</style>

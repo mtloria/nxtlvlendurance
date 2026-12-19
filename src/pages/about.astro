@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import team from '../assets/photos/team.jpg';
+import athlete from '../assets/photos/athlete.jpg';
+import visionBg from '../assets/backgrounds/vision.webp';
+import coach from '../assets/icons/coach.png';
+import performance from '../assets/icons/performance.png';
+import community from '../assets/icons/community.png';
+import cross from '../assets/icons/cross.png';
+
+const cards = [
+  {
+    icon: coach,
+    tone: 'purple',
+    title: 'Individualized, Life Integrated Coaching',
+    text: 'Your training should elevate your life, not compete with it. We design structured, performance focused programming around your goals, career, family, and stress load so progress is sustainable.',
+  },
+  {
+    icon: performance,
+    tone: 'grey',
+    title: 'Performance With Purpose',
+    text: 'Every session has intent. Our coaching blends data, experience, and proven endurance principles to deliver clear progression and confident race execution.',
+  },
+  {
+    icon: community,
+    tone: 'black',
+    title: 'A Community That Elevates You',
+    text: 'You’re not just joining a plan, you’re joining a team. We celebrate wins, support challenges, and create an environment where athletes push each other forward. When one athlete succeeds, the entire team rises.',
+  },
+];
+---
+
+<Layout
+  title="About"
+  description="At NXT LVL Endurance, we believe performance is built on more than miles, watts, and finish lines. It’s built on relationships."
+>
+  <Hero title="About" />
+
+  <section class="container split intro">
+    <div class="copy">
+      <p class="brush">About</p>
+      <h2>NXT LVL Endurance</h2>
+      <p>At NXT LVL Endurance, we believe performance is built on more than miles, watts, and finish lines, it’s built on relationships.</p>
+      <p>
+        We exist for driven athletes who want more than a generic training plan. They want structure. They want accountability. They
+        want a team behind them. And they want to reach their next level without sacrificing their life in the process.
+      </p>
+      <p>Coaching isn’t just programming workouts, it’s partnership. It’s trust. It’s building something meaningful together.</p>
+    </div>
+    <Image src={team} alt="NXT LVL Endurance teammates holding race medals" layout="constrained" />
+  </section>
+
+  <section class="container different">
+    <h2>What Makes Us Different</h2>
+    <div class="cards">
+      {cards.map(({ icon, tone, title, text }) => (
+        <div class={tone}>
+          <Image src={icon} alt="" width={60} />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+    <div class="beliefs">
+      <p>We believe long term success comes from consistency, patience, and purposeful progression, not extremes.</p>
+      <p>
+        Endurance sport reveals resilience, discipline, and belief. Our role isn’t just to prepare you for race day, but to help you
+        grow stronger, physically and mentally, in every area of life.
+      </p>
+      <p>
+        As coaches, we hold ourselves to the same standard we set for our athletes: continuous growth. We pursue education,
+        collaboration, and excellence because our athletes deserve the highest level of guidance possible.
+      </p>
+    </div>
+  </section>
+
+  <section class="container split">
+    <Image src={athlete} alt="NXT LVL athlete smiling on the grass after a race" layout="constrained" />
+    <div class="purpose">
+      <h2><Image src={cross} alt="" width={48} />Our Purpose</h2>
+      <p>Coaching isn’t just programming workouts it’s partnership. It’s trust. It’s building something meaningful together.</p>
+      <h2><Image src={cross} alt="" width={48} />Our Vision</h2>
+      <p>Breaking limits. Building personal bests. Elevating every athlete to their next level.</p>
+    </div>
+  </section>
+
+  <section class="has-bg vision">
+    <Image class="bg" src={visionBg} alt="" layout="full-width" />
+    <div class="container">
+      <p>At NXT LVL Endurance, the pursuit is meaningful. The work is intentional. The relationships matter.</p>
+      <p>Because your next level isn’t just about racing faster…</p>
+      <h2><span class="brush">It’s about becoming stronger</span> <span class="display">in sport and in life</span></h2>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  h2,
+  h3 {
+    font-family: var(--f-display);
+    text-transform: uppercase;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .split img {
+    width: 100%;
+    height: auto;
+  }
+  .intro {
+    padding-block: 130px 60px;
+  }
+  .copy h2 {
+    margin-bottom: 18px;
+    font-size: 38px;
+    line-height: 1.2;
+  }
+  .copy p:not(.brush) {
+    margin-bottom: 16px;
+  }
+  .different {
+    margin-bottom: 90px;
+  }
+  .different > h2 {
+    margin-bottom: 24px;
+    font-size: 50px;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cards > div {
+    padding: 30px 30px 40px;
+  }
+  .cards h3 {
+    margin: 20px 0 16px;
+    font-size: 25px;
+    line-height: 30px;
+  }
+  .purple {
+    background: var(--c-primary);
+    color: #fff;
+  }
+  .grey {
+    background: var(--c-panel);
+    color: var(--c-primary);
+  }
+  .black {
+    background: #000;
+    color: #fff;
+  }
+  .beliefs {
+    display: grid;
+    gap: 14px;
+    margin-top: 40px;
+    padding: 24px 30px;
+    background: linear-gradient(288deg, #000 42%, var(--c-primary) 82%);
+    color: #fff;
+    text-align: center;
+  }
+  .purpose h2 {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 18px;
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--c-primary);
+  }
+  .purpose h2 img {
+    width: 48px;
+  }
+  .purpose p + h2 {
+    margin-top: 36px;
+  }
+  .vision {
+    display: grid;
+    align-items: center;
+    min-height: 480px;
+    margin-top: 40px;
+    padding: 110px 0;
+    color: #fff;
+    text-align: center;
+  }
+  .vision p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  .vision h2 {
+    margin-top: 20px;
+    text-transform: none;
+  }
+  .vision span {
+    display: block;
+    color: #fff;
+  }
+  .vision .display {
+    font-size: 50px;
+  }
+  @media (max-width: 767px) {
+    .split,
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      padding-top: 50px;
+    }
+  }
+</style>

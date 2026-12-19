@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import hexagon from '../assets/services/hexagon.png';
+import { services } from '../data/services';
+---
+
+<ul>
+  {services.map(({ title, text, image }) => (
+    <li>
+      <Image class="hex" src={hexagon} alt="" />
+      <Image class="hex photo" src={image} alt="" />
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+  }
+  li {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 396 / 350;
+    padding: 0 22% 0 17%;
+    text-align: center;
+    transition: color 0.3s;
+  }
+  li :global(.hex) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+  li :global(.photo) {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  h3 {
+    max-width: 180px;
+    margin-bottom: 12px;
+    font: 500 20px/30px var(--f-card);
+  }
+  p {
+    font: 400 13px/26px var(--f-ui);
+    color: #555;
+    transition: color 0.3s;
+  }
+  @media (hover: hover) {
+    li:hover {
+      color: #fff;
+    }
+    li:hover p {
+      color: #fff;
+    }
+    li:hover :global(.photo) {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 1023px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    ul {
+      grid-template-columns: minmax(0, 396px);
+      justify-content: center;
+    }
+    p {
+      line-height: 21px;
+    }
+  }
+</style>

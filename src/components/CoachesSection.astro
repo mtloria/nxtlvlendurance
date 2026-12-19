@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import bg from '../assets/backgrounds/coaches.webp';
+import edge from '../assets/backgrounds/brush-edge.png';
+import ScriptHeading from './ScriptHeading.astro';
+import CoachCard from './CoachCard.astro';
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Coach id to leave out, for the "Other Coaches" list */
+  exclude?: string;
+}
+const { title = 'Coaches', intro, exclude } = Astro.props;
+const coaches = (await getCollection('coaches', (c) => c.id !== exclude)).sort((a, b) => a.data.order - b.data.order);
+// Full listing: head coaches on the top row, everyone else below. Otherwise one even grid.
+const rows = exclude
+  ? [coaches]
+  : [coaches.filter((c) => c.data.role === 'Head Coach'), coaches.filter((c) => c.data.role !== 'Head Coach')];
+---
+
+<section class="has-bg">
+  <Image class="bg" src={bg} alt="" layout="full-width" />
+  <Image class="edge top" src={edge} alt="" layout="full-width" />
+  <Image class="edge" src={edge} alt="" layout="full-width" />
+  <div class="container">
+    <ScriptHeading text={title} size={exclude ? 60 : 80} />
+    {intro && <p class="intro">{intro}</p>}
+    {rows.map((row, i) => (
+      <div class:list={['row', { small: i === 1 }]}>
+        {row.map((coach) => <CoachCard coach={coach} />)}
+      </div>
+    ))}
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 170px 0 290px;
+    color: #fff;
+  }
+  section > :global(.edge) {
+    display: none;
+  }
+  .intro {
+    max-width: 940px;
+    margin: 32px auto 0;
+    line-height: 26px;
+    text-align: center;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 20px;
+    margin-top: 74px;
+    color: #000;
+  }
+  .small {
+    grid-template-columns: repeat(4, 1fr);
+    width: 90%;
+    margin: 20px auto 0;
+  }
+  @media (max-width: 1023px) {
+    .small {
+      width: 100%;
+    }
+  }
+  @media (max-width: 767px) {
+    section {
+      padding: 110px 0 100px;
+    }
+    /* The section gets very tall here, which would blow up the brush edges baked
+       into the photo. Crop them off and draw the standalone edges instead. */
+    section > :global(.bg) {
+      top: -22%;
+      height: 155%;
+    }
+    section > :global(.edge) {
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      bottom: -1px;
+      display: block;
+      width: 100%;
+      height: 60px;
+      object-fit: cover;
+    }
+    section > :global(.top) {
+      inset: -1px 0 auto;
+      transform: rotate(180deg);
+    }
+    .row,
+    .small {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+      gap: 30px;
+    }
+    .small {
+      margin-top: 30px;
+    }
+  }
+</style>

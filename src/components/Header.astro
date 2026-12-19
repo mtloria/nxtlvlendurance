@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-white.svg';
+import { nav, site } from '../config';
+
+const path = Astro.url.pathname;
+---
+
+<header>
+  <div class="bar container">
+    <a class="logo" href="/"><Image src={logo} alt={site.name} width={148} height={52} loading="eager" /></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="menu" id="site-menu">
+      <nav aria-label="Main">
+        <ul>
+          {nav.map(({ label, href }) => (
+            <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a class="join" href="/contact-us/"><span aria-hidden="true">+</span>Join our team</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    background: rgb(0 0 0 / 12%);
+    color: #fff;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 82px;
+    max-width: 1160px;
+  }
+  .logo {
+    width: fit-content;
+  }
+  .logo img {
+    display: block;
+  }
+  .menu {
+    display: contents;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 20px 15px;
+    border-bottom: 2px solid transparent;
+    font: 500 15px/22px var(--f-ui);
+    text-decoration: none;
+  }
+  nav a:hover {
+    border-color: var(--c-nav-accent);
+  }
+  nav a[aria-current] {
+    border-color: var(--c-primary);
+  }
+  .join {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 20px 4px 5px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 4px;
+    font: 400 14px/1 var(--f-ui);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .join span {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 3px;
+    background: var(--c-primary);
+    font-size: 24px;
+  }
+  .toggle {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .toggle {
+      justify-self: end;
+      grid-column: 3;
+      display: grid;
+      gap: 5px;
+      padding: 14px 11px;
+      border: 1px solid rgb(255 255 255 / 40%);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .toggle span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+    }
+    .menu {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: none;
+      padding: 12px 20px 28px;
+      background: #111;
+    }
+    .menu.open {
+      display: block;
+    }
+    nav ul {
+      display: block;
+      margin-bottom: 20px;
+    }
+    nav a {
+      padding: 13px 0;
+      border-bottom: 1px solid #333;
+      font-size: 17px;
+    }
+    .join {
+      width: fit-content;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const menu = document.getElementById('site-menu')!;
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

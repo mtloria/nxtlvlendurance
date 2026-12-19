@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import CoachDialog from '../components/CoachDialog.astro';
+import CoachesSection from '../components/CoachesSection.astro';
+
+export async function getStaticPaths() {
+  const coaches = await getCollection('coaches');
+  return coaches.map((coach) => ({ params: { coach: coach.id }, props: { coach } }));
+}
+
+const { coach } = Astro.props;
+const { name, credentials, photo, instagram, role } = coach.data;
+const { Content } = await render(coach);
+---
+
+<Layout title={name} description={`Meet ${name}, ${role} at NXT LVL Endurance. ${credentials ?? ''}`.trim()}>
+  <Hero title={name} />
+  <section class="container bio">
+    <Image class="photo" src={photo} alt={name} width={510} layout="constrained" />
+    <h2 class="brush">{name}</h2>
+    {credentials && <p class="credentials">{credentials}</p>}
+    <div class="content"><Content /></div>
+    {instagram && <a class="instagram" href={instagram.url}><Icon name="instagram" size={38} />{instagram.handle}</a>}
+    <CoachDialog id={coach.id} name={name} />
+  </section>
+  <CoachesSection title="Other Coaches" exclude={coach.id} />
+</Layout>
+
+<style>
+  .bio {
+    display: flow-root;
+    max-width: 1130px;
+    padding-block: 110px 100px;
+  }
+  .bio > :global(.photo) {
+    float: right;
+    width: 47%;
+    height: auto;
+    margin: 0 0 24px 40px;
+  }
+  .credentials,
+  .content :global(h2) {
+    font: 700 28px/38px var(--f-display);
+    text-transform: uppercase;
+  }
+  .content {
+    margin-top: 20px;
+    line-height: 24px;
+  }
+  .content :global(p) {
+    margin-bottom: 14px;
+  }
+  .content :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 40px;
+    list-style-position: outside;
+  }
+  .instagram {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    margin: 32px 0 24px;
+    font: 600 24px/1.2 var(--f-display);
+    color: var(--c-primary);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  @media (max-width: 767px) {
+    .bio {
+      padding-block: 40px 60px;
+    }
+    .bio > :global(.photo) {
+      float: none;
+      display: block;
+      width: 100%;
+      margin: 0 0 20px;
+    }
+  }
+</style>

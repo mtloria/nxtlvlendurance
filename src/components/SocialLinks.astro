@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config';
+---
+
+<ul>
+  <li><a href={site.facebook} aria-label="NXT LVL Endurance on Facebook"><Icon name="facebook" /></a></li>
+  <li><a href={site.instagram} aria-label="NXT LVL Endurance on Instagram"><Icon name="instagram" size={26} /></a></li>
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+</style>

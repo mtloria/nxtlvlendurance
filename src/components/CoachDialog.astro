@@ -1,0 +1,62 @@
+---
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  id: string;
+  name: string;
+}
+const { id, name } = Astro.props;
+---
+
+<button class="skew-button on-light" type="button" data-open-dialog>CONTACT COACH →</button>
+<dialog aria-labelledby="dialog-title">
+  <button class="close" type="button" aria-label="Close" data-close-dialog>×</button>
+  <h2 class="brush" id="dialog-title">{name}</h2>
+  <ContactForm coachId={id} submitLabel="Send →" />
+</dialog>
+
+<style>
+  dialog {
+    width: min(600px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 36px 40px;
+    border: 0;
+    background: #fff;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 70%);
+  }
+  h2 {
+    margin-bottom: 16px;
+  }
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  @media (max-width: 767px) {
+    dialog {
+      padding: 32px 20px;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector('dialog')!;
+  document.querySelector('[data-open-dialog]')!.addEventListener('click', () => dialog.showModal());
+  document.querySelector('[data-close-dialog]')!.addEventListener('click', () => dialog.close());
+  // Clicks on the backdrop land on the dialog element itself
+  dialog.addEventListener('click', (e) => {
+    const r = dialog.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (e.target === dialog && !inside) dialog.close();
+  });
+</script>

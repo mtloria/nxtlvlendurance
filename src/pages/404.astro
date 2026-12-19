@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Layout title="Page Not Found" noindex>
+  <Hero title="Page Not Found" size="short" />
+  <p>Sorry, we couldn’t find that page. <a href="/">Back to home</a></p>
+</Layout>
+
+<style>
+  p {
+    padding: 40px 20px;
+    text-align: center;
+  }
+</style>

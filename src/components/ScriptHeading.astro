@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import light from '../assets/brand/underline-light.png';
+import purple from '../assets/brand/underline-purple.png';
+
+interface Props {
+  text: string;
+  tone?: 'light' | 'purple';
+  size?: number;
+}
+const { text, tone = 'light', size = 60 } = Astro.props;
+---
+
+<div class:list={['heading', tone]} style={`--size:${size}px`}>
+  <h2>{text}</h2>
+  <Image src={tone === 'light' ? light : purple} alt="" />
+</div>
+
+<style>
+  .heading {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    transform: rotate(-6deg);
+    text-align: center;
+    color: #fff;
+  }
+  .purple {
+    transform: rotate(-6deg);
+    color: var(--c-primary);
+  }
+  h2 {
+    font: 400 min(var(--size), 14vw) / 1.1 var(--f-brush);
+    padding-inline: 20px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 12px;
+    object-fit: fill;
+  }
+  .light img {
+    height: auto;
+    margin-top: -12px;
+    transform: rotate(6deg);
+  }
+</style>
