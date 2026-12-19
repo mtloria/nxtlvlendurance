@@ -1,228 +1,272 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import Chevrons from '../components/Chevrons.astro';
 import Services from '../components/Services.astro';
-import CoachesSection from '../components/CoachesSection.astro';
-import ScriptHeading from '../components/ScriptHeading.astro';
-import Sponsors from '../components/Sponsors.astro';
-import splatter from '../assets/backgrounds/splatter.jpg';
-import marathon from '../assets/photos/marathon.webp';
-import runner from '../assets/icons/runner.png';
-import trophy from '../assets/icons/trophy.png';
-import { raceCategories } from '../data/races';
+import Steps from '../components/Steps.astro';
+import CoachGrid from '../components/CoachGrid.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import ContactBand from '../components/ContactBand.astro';
+import bike from '../assets/photos/bike.jpg';
+import swim from '../assets/photos/swim.jpg';
+import bikeRoad from '../assets/photos/bike-road.jpg';
+import marathon from '../assets/photos/marathon.jpg';
+import { getCollection } from 'astro:content';
+import { cta } from '../config';
+
+const coaches = await getCollection('coaches');
 
 const stats = [
-  { icon: runner, value: 120, label: 'Athletes' },
-  { icon: trophy, value: 100, label: 'Achievements' },
+  { value: '120+', label: 'athletes' },
+  { value: String(coaches.length), label: 'USAT certified coaches' },
+  { value: '6', label: 'Kona qualifiers coached by Chris Arnold' },
+  { value: '10+', label: '70.3 Worlds qualifiers coached by Chris Arnold' },
+];
+const reasons = [
+  {
+    image: swim,
+    alt: 'Triathlete walking out of the water and checking a watch',
+    title: 'Built around your life',
+    text: 'Your training should elevate your life, not compete with it. We plan around your goals, career, family and stress load.',
+  },
+  {
+    image: bikeRoad,
+    alt: 'NXT LVL cyclist riding a time trial bike past green hills',
+    title: 'Purpose in every session',
+    text: 'Data, experience and proven endurance principles give you clear progression and confident race execution.',
+  },
+  {
+    image: marathon,
+    alt: 'NXT LVL runner smiling in a marathon pack',
+    title: 'A team that lifts you',
+    text: 'We celebrate wins, support challenges and push each other forward. When one athlete succeeds, the entire team rises.',
+  },
 ];
 ---
 
 <Layout>
-  <Hero size="home">
-    <p class="tagline">Better Never Rests</p>
-    <h1>NXT LVL ENDURANCE</h1>
-    <p class="lead">Breaking limits. Building personal bests. Expert coaching for every athlete’s next level.</p>
-    <a class="skew-button" href="/coaches/">START COACHING →</a>
-  </Hero>
-
-  <section class="has-bg about">
-    <Image class="bg" src={splatter} alt="" layout="full-width" />
-    <div class="container">
-      <p class="brush">About</p>
-      <h2 class="display">NXT LVL ENDURANCE : Coaching + Community</h2>
-      <p class="intro">
-        Empowering athletes to reach their potential through purposeful coaching and a community built on trust, connection, and
-        shared success.
+  <section class="hero violet">
+    <div class="copy">
+      <Chevrons class="mark" />
+      <h1>Get to your next level</h1>
+      <p class="lead">
+        Triathlon and running coaching built around your goals, your schedule and your life. From first finish line to world
+        championship, you’ll have a coach and a team behind you.
       </p>
-      <div class="split">
-        <Image src={marathon} alt="NXT LVL athletes running a marathon" width={550} layout="constrained" />
-        <div>
-          <ul class="stats">
-            {stats.map(({ icon, value, label }) => (
-              <li>
-                <Image src={icon} alt="" height={108} />
-                <strong>{value}<span>+</span></strong>
-                {label}
-              </li>
-            ))}
-          </ul>
-          <p>
-            We tailor training to meet each athlete’s goals, needs, and life demands. Consistency & Patience for long term success
-            through steady, sustainable progress. Holistic Development, we value both physical performance and mental well-being for
-            lasting impact. We celebrate the wins, big and small, and make the pursuit of our goals fun, fulfilling, and meaningful.
-          </p>
-        </div>
+      <div class="actions">
+        <a class="btn" href={cta.href}>{cta.label}</a>
+        <a class="btn ghost" href="/coaches/">Meet the coaches</a>
       </div>
     </div>
+    <Image
+      src={bike}
+      alt="NXT LVL triathlete in an aero position on a time trial bike"
+      width={1640}
+      layout="constrained"
+      sizes="(min-width: 1577px) 820px, (min-width: 900px) 52vw, 100vw"
+      priority
+    />
   </section>
 
-  <section class="has-bg services">
-    <Image class="bg" src={splatter} alt="" layout="full-width" />
-    <div class="container">
-      <p class="brush">Find Your Nxt Lvl</p>
-      <h2 class="display">Services and Offerings</h2>
-      <Services />
+  <section class="wrap stats" aria-label="NXT LVL in numbers">
+    <dl>
+      {stats.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="section wrap">
+    <div class="head">
+      <h2>Find the support you need</h2>
+      <p class="lead">One-on-one coaching, a plan for a race, or a team to train with. Every level is welcome.</p>
+    </div>
+    <Services />
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="head"><h2>How it works</h2></div>
+      <Steps />
+      <p class="after"><a class="btn" href={cta.href}>{cta.label}</a></p>
     </div>
   </section>
 
-  <CoachesSection
-    intro="We value education, collaboration, and the pursuit of the highest level of coaching interaction to maximize our impact and set us apart as well as to provide an example to our athletes."
-  >
-    <a class="meet display" href="/coaches/">Meet Our Coaches</a>
-  </CoachesSection>
+  <section class="section wrap">
+    <div class="head">
+      <h2>More than a training plan</h2>
+      <p class="lead">Coaching isn’t just programming workouts. It’s partnership. It’s trust. It’s building something meaningful together.</p>
+    </div>
+    <ul class="reasons">
+      {reasons.map(({ image, alt, title, text }) => (
+        <li>
+          <Image src={image} alt={alt} width={900} layout="constrained" sizes="(min-width: 900px) 31vw, 92vw" />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <section class="has-bg schedule">
-    <Image class="bg" src={splatter} alt="" layout="full-width" />
-    <div class="container">
-      <ScriptHeading text="Race Schedule" tone="purple" />
-      <ul>
-        {raceCategories.map(({ id, label }) => (
-          <li>
-            <a href={`/race-schedule/#${id}`}>
-              {label}
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h40v40M44 4 4 44" fill="none" stroke="currentColor" stroke-width="8"></path></svg>
-            </a>
-          </li>
-        ))}
-      </ul>
+  <Testimonials />
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="head">
+        <h2>Coaches who’ve been there</h2>
+        <p class="lead">Every coach is USAT certified and races too. Read their stories, then message the one who fits you.</p>
+      </div>
+      <CoachGrid>
+        <li class="unsure">
+          <h3>Not sure who to pick?</h3>
+          <p>Tell us your goal and we’ll point you to the right coach.</p>
+          <a class="btn" href={cta.href}>Help me choose</a>
+        </li>
+      </CoachGrid>
     </div>
   </section>
 
-  <Sponsors />
+  <ContactBand />
+  <Faq />
 </Layout>
 
 <style>
-  .tagline {
-    font: 400 60px/1.2 var(--f-brush);
-    color: var(--c-primary);
-  }
-  h1 {
-    font: 700 clamp(56px, 7vw, 100px) / 1 var(--f-display);
-  }
-  .lead {
-    margin: 26px 0 60px;
-    font: 400 18px/1.5 var(--f-ui);
-  }
-
-  .about,
-  .services {
-    padding: 60px 0;
-    text-align: center;
-  }
-  .about {
-    padding-bottom: 100px;
-  }
-  .intro {
-    max-width: 920px;
-    margin: 56px auto 50px;
-    line-height: 26px;
-  }
-  .split {
+  .hero {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    line-height: 26px;
-    text-align: left;
+    grid-template-columns: 1fr min(52vw, 820px);
+    min-height: min(820px, calc(100svh - 80px));
   }
-  .stats {
+  .copy {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-bottom: 60px;
-    list-style: none;
-    font: 400 16px/32px var(--f-card);
-    text-align: center;
-    text-transform: uppercase;
-    color: var(--c-muted);
+    align-content: center;
+    gap: 28px;
+    padding: 56px clamp(24px, 4vw, 64px) 56px max(var(--gutter), calc((100vw - 1280px) / 2));
   }
-  .stats li + li {
-    border-left: 1px solid #888;
+  .copy > :global(.mark) {
+    position: absolute;
+    z-index: -1;
+    right: -8%;
+    bottom: -14%;
+    width: 78%;
+    color: #560acb;
   }
-  .stats img {
-    display: block;
-    height: 108px;
-    width: auto;
-    margin: 0 auto 10px;
+  .copy > :global(.mark g) {
+    animation: rise 0.7s calc(var(--i) * 0.14s) backwards ease-out;
   }
-  .stats strong {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .hero > img {
+    width: 100%;
+    height: 100%;
+    max-height: 820px;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .stats dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px clamp(20px, 3vw, 48px);
+    padding-block: clamp(36px, 5vw, 64px);
+    border-bottom: 1px solid var(--line);
+  }
+  .stats div {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-bottom: 10px;
-    font-size: 48px;
-    font-weight: 500;
-    line-height: 56px;
-    color: #000;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
   }
-  .stats span {
-    display: grid;
-    place-items: center;
-    width: 29px;
-    height: 29px;
-    border-radius: 50%;
-    background: var(--c-primary);
-    font-size: 26px;
+  dd {
+    font-size: clamp(44px, 5.4vw, 80px);
+    font-weight: 800;
+    font-stretch: 114%;
+    letter-spacing: -0.03em;
     line-height: 1;
-    color: #fff;
+    color: var(--violet);
   }
-
-  .services .display {
-    margin-bottom: 20px;
+  dt {
+    max-width: 24ch;
+    font-size: 16px;
+    line-height: 1.4;
   }
-
-  .meet {
-    display: block;
-    width: fit-content;
-    margin: 44px auto 0;
-    font-size: clamp(48px, 5vw, 70px);
-    color: #fff;
-    text-decoration: none;
+  .after {
+    margin-top: clamp(36px, 4vw, 56px);
   }
-
-  .schedule {
-    padding: 100px 0 120px;
-  }
-  .schedule ul {
-    margin-top: 70px;
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2.4vw, 36px);
     list-style: none;
-    text-align: center;
   }
-  .schedule a {
-    display: inline-block;
-    font: 700 clamp(34px, 5.2vw, 72px) / 77px var(--f-display);
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: color 0.2s;
+  .reasons img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-bottom: 22px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: 65% 25%;
   }
-  .schedule svg {
-    width: 0.68em;
-    margin-left: 0.3em;
-    vertical-align: -0.02em;
-    transition: transform 0.2s;
+  .reasons li:first-child img {
+    object-position: 50% 8%;
   }
-  .schedule a:hover {
-    color: var(--c-primary);
+  .reasons li:nth-child(2) img {
+    object-position: 50% 75%;
   }
-  .schedule a:hover svg {
-    transform: rotate(45deg);
+  .reasons h3 {
+    margin-bottom: 10px;
   }
-
-  @media (max-width: 767px) {
-    .split {
+  .unsure {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 16px;
+    align-self: start;
+    aspect-ratio: 4 / 5;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--violet);
+    color: #fff;
+  }
+  .unsure h3 {
+    font-size: clamp(26px, 2.2vw, 32px);
+  }
+  @media (max-width: 899px) {
+    .hero {
       grid-template-columns: 1fr;
+      min-height: 0;
     }
-    .intro {
-      margin: 32px auto;
+    .copy {
+      gap: 20px;
+      padding: 40px var(--gutter) 44px;
     }
-    .schedule {
-      padding: 80px 0;
+    .hero > img {
+      height: auto;
+      max-height: none;
+      aspect-ratio: 1 / 1.05;
+      object-position: 50% 0;
     }
-    .schedule a {
-      font-size: min(34px, 8.2vw);
-      line-height: 56px;
-      white-space: nowrap;
+    .stats dl {
+      grid-template-columns: 1fr 1fr;
+    }
+    .reasons {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .reasons img {
+      aspect-ratio: 4 / 3;
+      object-position: 65% 30%;
+    }
+    .unsure {
+      aspect-ratio: auto;
+      width: 100%;
+      padding-block: 40px;
     }
   }
 </style>

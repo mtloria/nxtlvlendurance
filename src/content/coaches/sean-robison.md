@@ -2,9 +2,14 @@
 name: Sean Robison
 order: 5
 role: Coach
-credentials: "USAT Level I Certified Coach | NXT LVL Endurance"
+certification: "USAT Level I"
+summary: "A former college runner who loves the Olympic and 70.3 distances and purposeful, consistent training."
+highlights:
+  - "Seven Ironman 70.3 finishes, including a World Championship"
+  - "Boston Marathon finisher"
+  - "NCAA Division II runner at Bellarmine"
 photo: ../../assets/coaches/sean-robison.jpg
-cardPhoto: ../../assets/coaches/sean-robison-card.png
+photoFocus: 50% 20%
 instagram:
   handle: "@seanrobison24"
   url: https://www.instagram.com/seanrobison24/?hl=en

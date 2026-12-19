@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  lead?: string;
+  image?: ImageMetadata;
+  alt?: string;
+  focus?: string;
+}
+const { title, lead, image, alt = '', focus = '50% 30%' } = Astro.props;
+---
+
+<section class:list={['violet', { plain: !image }]}>
+  <div class="wrap copy">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  {image && <Image src={image} alt={alt} layout="full-width" priority style={`object-position:${focus}`} />}
+</section>
+
+<style>
+  .copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    padding-block: clamp(44px, 6vw, 88px);
+  }
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(40px, 5.6vw, 80px);
+  }
+  img {
+    width: 100%;
+    height: clamp(260px, 46vw, 620px);
+    object-fit: cover;
+  }
+</style>

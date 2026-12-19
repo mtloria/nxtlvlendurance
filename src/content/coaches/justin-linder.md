@@ -2,9 +2,14 @@
 name: Justin Linder
 order: 1
 role: Head Coach
-credentials: "USAT Level I Certified Coach | Co-Founder NXT LVL Endurance | Mentor Coach"
+certification: "USAT Level I · Co-founder · Mentor coach"
+summary: "Balances family, a corporate career and racing, and helps you connect physical growth with mindset."
+highlights:
+  - "Multi-year Boston Marathon finisher"
+  - "10+ Ironman 70.3 finishes"
+  - "Ironman 140.6 World Championship competitor"
 photo: ../../assets/coaches/justin-linder.jpg
-cardPhoto: ../../assets/coaches/justin-linder-card.webp
+photoFocus: 50% 20%
 instagram:
   handle: "@NXTLVL_LINDER"
   url: https://www.instagram.com/nxtlvl_linder/

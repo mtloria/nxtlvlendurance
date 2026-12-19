@@ -1,17 +1,19 @@
 export const site = {
-  name: 'NXT LVL ENDURANCE',
-  title: 'NXT LVL ENDURANCE : Coaching + Community',
+  name: 'NXT LVL Endurance',
+  title: 'NXT LVL Endurance | Triathlon and running coaching',
   description:
-    'Empowering athletes to reach their potential through purposeful coaching and a community built on trust, connection, and shared success.',
+    'Triathlon and running coaching built around your goals, schedule and life, with a team of USAT certified coaches and a community behind you.',
   email: 'nxtlvlendurance@gmail.com',
   facebook: 'https://www.facebook.com/share/1Aqd8EWiFK/',
   instagram: 'https://www.instagram.com/nxtlvl_endurance',
   spond: 'https://spond.com/invite/FUILD',
 };
 
+export const cta = { label: 'Start coaching', href: '/contact-us/' };
+
 export const nav = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
+  { label: 'Coaching', href: '/coaching/' },
   { label: 'Coaches', href: '/coaches/' },
-  { label: 'Race Schedule', href: '/race-schedule/' },
+  { label: 'Races', href: '/race-schedule/' },
+  { label: 'About', href: '/about/' },
 ];

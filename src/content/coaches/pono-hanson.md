@@ -2,9 +2,14 @@
 name: Pono Hanson
 order: 4
 role: Coach
-credentials: "USAT Level I Certified Coach | NXT LVL Endurance"
+certification: "USAT Level I"
+summary: "A professional engineer who builds consistent, data-driven plans around the rest of your life."
+highlights:
+  - "Raced the 2022 Ironman World Championship in Kona"
+  - "Raced the 2024 Ironman 70.3 World Championship"
+  - "Based in Indianapolis"
 photo: ../../assets/coaches/pono-hanson.jpg
-cardPhoto: ../../assets/coaches/pono-hanson-card.png
+photoFocus: 50% 20%
 instagram:
   handle: "@coach_pono"
   url: http://instagram.com/coach_pono/

@@ -1,12 +1,8 @@
 ---
-import '@fontsource/barlow-condensed/latin-600.css';
-import '@fontsource/barlow-condensed/latin-700.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/inter/wght-italic.css';
-import '@fontsource-variable/montserrat/wght.css';
-import '@fontsource-variable/roboto/wght.css';
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/archivo/standard-italic.css';
 import '../styles/global.css';
-import brushFont from '../assets/fonts/regular-brush-person.woff2?url';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config';
@@ -18,8 +14,18 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} - ${site.name}` : site.title;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsOrganization',
+  name: site.name,
+  url: Astro.site,
+  email: site.email,
+  description: site.description,
+  sport: ['Triathlon', 'Running'],
+  sameAs: [site.facebook, site.instagram],
+};
 ---
 
 <!doctype html>
@@ -30,11 +36,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={brushFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#4b00bc" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -43,6 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og-image.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .skip {
     position: absolute;
     left: 12px;
-    top: -60px;
+    top: -80px;
     z-index: 100;
     padding: 10px 16px;
     background: #fff;

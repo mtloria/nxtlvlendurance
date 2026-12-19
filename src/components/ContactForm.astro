@@ -4,72 +4,112 @@
  * Each coach gets their own form, e.g. `contact-mike-smith`, because Netlify
  * chooses who to email by form name.
  */
+import { coachingServices, teamServices } from '../data/services';
+import { cta } from '../config';
+
 interface Props {
   /** Coach id, from the file name in src/content/coaches */
   coachId?: string;
-  submitLabel?: string;
+  coachName?: string;
 }
-const { coachId, submitLabel = 'Submit →' } = Astro.props;
+const { coachId, coachName } = Astro.props;
 const formName = coachId ? `contact-${coachId}` : 'contact';
-const fields = [
-  { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', required: true },
-  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', required: true },
-  { name: 'subject', label: 'Subject', type: 'text', autocomplete: 'off', required: false },
-] as const;
+const firstName = coachName?.split(' ')[0];
+const services = [...coachingServices, ...teamServices];
 ---
 
 <form name={formName} method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-contact-form>
   <input type="hidden" name="form-name" value={formName} />
+  <input type="hidden" name="subject" value={coachName ? `Website message for ${coachName}` : 'New coaching inquiry from the website'} />
   <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-  {fields.map(({ label, ...attrs }) => <input {...attrs} placeholder={label} aria-label={label} />)}
-  <textarea name="message" placeholder="Your Message" aria-label="Your Message" rows="4" required></textarea>
-  <button class="skew-button on-light" type="submit">{submitLabel}</button>
-  <p class="status" role="status"></p>
+  <label>Name <input type="text" name="name" autocomplete="name" required /></label>
+  <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+  <label class="wide">
+    What are you interested in?
+    <select name="interest">
+      <option>Not sure yet</option>
+      {services.map(({ id, title }) => <option data-id={id}>{title}</option>)}
+    </select>
+  </label>
+  <label class="wide">
+    What’s your goal?
+    <textarea name="message" rows="4" required placeholder="A first race, a faster time, or just getting started"></textarea>
+  </label>
+  <div class="wide">
+    <button class="btn" type="submit">{firstName ? `Message ${firstName}` : cta.label}</button>
+    <p class="status" role="status"></p>
+  </div>
 </form>
 
 <style>
+  form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+  }
+  label {
+    display: grid;
+    gap: 8px;
+    font-weight: 650;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
   input,
+  select,
   textarea {
-    display: block;
     width: 100%;
-    margin-bottom: 24px;
-    padding: 12px 16px;
-    border: 0;
-    border-bottom: 2px solid #000;
-    border-radius: 0;
-    background: transparent;
-    color: #000;
-    font: 500 16px/22px var(--f-body);
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1.5px solid #8d80a3;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    line-height: 1.5;
   }
   textarea {
     resize: vertical;
   }
   ::placeholder {
-    color: #666;
+    color: #6f6485;
     opacity: 1;
   }
-  button {
-    margin-top: 8px;
-    text-transform: uppercase;
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--violet);
+    outline: 3px solid var(--lilac);
+    outline-offset: 0;
+  }
+  .btn {
+    width: 100%;
   }
   .status:not(:empty) {
     margin-top: 16px;
-    font-weight: 600;
+    font-weight: 650;
   }
 </style>
 
 <script>
   import { site } from '../config';
 
+  const interest = new URLSearchParams(location.search).get('interest');
+
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const button = form.querySelector('button')!;
     const status = form.querySelector<HTMLElement>('.status')!;
+    const option = [...form.querySelectorAll('option')].find((o) => interest && o.dataset.id === interest);
+    if (option) option.selected = true;
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
-      // Netlify uses `subject` as the email subject, so leave it out when blank to get the default
-      if (!data.get('subject')) data.delete('subject');
       button.disabled = true;
       status.textContent = 'Sending…';
       try {
@@ -80,9 +120,9 @@ const fields = [
         });
         if (!response.ok) throw new Error(String(response.status));
         form.reset();
-        status.textContent = 'Thank you for your message. It has been sent.';
+        status.textContent = 'Thanks! Your message is on its way. We’ll be in touch soon.';
       } catch {
-        status.textContent = `Sorry, your message could not be sent. Please email ${site.email}.`;
+        status.textContent = `Sorry, your message didn’t send. Please email ${site.email}.`;
       } finally {
         button.disabled = false;
       }

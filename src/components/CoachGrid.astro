@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import CoachCard from './CoachCard.astro';
+
+interface Props {
+  /** Coach id to leave out */
+  exclude?: string;
+}
+const { exclude } = Astro.props;
+const coaches = (await getCollection('coaches', (c) => c.id !== exclude)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul>
+  {coaches.map((coach) => <li><CoachCard coach={coach} /></li>)}
+  <slot />
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: clamp(36px, 4vw, 56px) clamp(18px, 2vw, 28px);
+    list-style: none;
+  }
+</style>

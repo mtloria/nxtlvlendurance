@@ -6,7 +6,6 @@ export interface Race {
 
 export interface RaceTable {
   heading?: string;
-  nameLabel?: string;
   races: Race[];
   note?: string;
 }
@@ -18,6 +17,10 @@ export interface RaceCategory {
   intro?: string;
   tables: RaceTable[];
 }
+
+/** Shown above the schedule. Clear `seasonNote` once the dates below are current. */
+export const season = '2026';
+export const seasonNote = 'The 2026 season has wrapped. Next year’s schedule is on its way.';
 
 const shelbyville = 'https://www.trisignup.com/Race/KY/Shelbyville/2022ShelbyvilleTriathlonSeries';
 const tuxbro = 'http://www.tuxbro.com/triathlons.html';
@@ -40,17 +43,13 @@ export const raceCategories: RaceCategory[] = [
     id: 'team',
     label: 'NXT LVL Team Camp',
     intro:
-      'Team camp is something you don’t want to miss. This will take place on Friday night and finish off on Sunday morning by racing in the Shelbyville Sprint Race #2. This weekend will be filled with workouts, food, and general sessions with race specific topics. Mark your calendars',
+      'Team camp is something you don’t want to miss. This will take place on Friday night and finish off on Sunday morning by racing in the Shelbyville Sprint Race #2. This weekend will be filled with workouts, food, and general sessions with race specific topics. Mark your calendars!',
     tables: [
       {
-        nameLabel: 'Retreat Weekend',
         races: [
           { name: 'Shelbyville Sprint Series #2', date: 'March 29th', url: shelbyville },
-          { name: 'Holiday Inn' },
-          { name: 'Tru By Hilton' },
-          { name: 'Hilton Garden Inn' },
         ],
-        note: '*Hotels are close to most group activities',
+        note: 'Nearby hotels: Holiday Inn, Tru by Hilton and Hilton Garden Inn. All are close to most group activities.',
       },
     ],
   },
@@ -61,7 +60,6 @@ export const raceCategories: RaceCategory[] = [
       'These races are races where we either know that we will have several teammates racing or believe that there will be a good chance of several athletes racing them. There is no pressure to race these. You should race what you are excited about.',
     tables: [
       {
-        nameLabel: '70.3 Regional Races',
         races: [
           { name: '70.3 Dallas', date: 'March 15th', url: 'https://www.ironman.com/races/im703-dallas-little-elm' },
           { name: '70.3 Oceanside', date: 'March 28th', url: 'https://www.ironman.com/races/im703-oceanside' },
