@@ -17,6 +17,6 @@ export const faq = [
   },
   {
     q: 'How much does it cost?',
-    a: 'It depends on the kind of support you’re after. Tell us what you’re training for and we’ll walk you through the options. Asking doesn’t commit you to anything.',
+    a: 'Each coach sets their own rates, and we work with you to find a plan that fits your budget. Tell us what you’re training for and we’ll walk you through the options. Asking doesn’t commit you to anything.',
   },
 ];

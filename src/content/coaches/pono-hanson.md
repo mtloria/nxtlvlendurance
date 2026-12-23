@@ -3,6 +3,7 @@ name: Pono Hanson
 order: 4
 role: Coach
 certification: "USAT Level I"
+email: bponohanson@gmail.com
 summary: "A professional engineer who builds consistent, data-driven plans around the rest of your life."
 highlights:
   - "Raced the 2022 Ironman World Championship in Kona"

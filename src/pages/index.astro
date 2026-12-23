@@ -20,8 +20,8 @@ const coaches = await getCollection('coaches');
 const stats = [
   { value: '120+', label: 'athletes' },
   { value: String(coaches.length), label: 'USAT certified coaches' },
-  { value: '6', label: 'Kona qualifiers coached by Chris Arnold' },
-  { value: '10+', label: '70.3 Worlds qualifiers coached by Chris Arnold' },
+  { value: '6', label: 'Kona qualifiers' },
+  { value: '10+', label: '70.3 Worlds qualifiers' },
 ];
 const reasons = [
   {
@@ -49,7 +49,7 @@ const reasons = [
   <section class="hero violet">
     <div class="copy">
       <Chevrons class="mark" />
-      <h1>Get to your next level</h1>
+      <h1>Get to your <em>NEXT LEVEL</em></h1>
       <p class="lead">
         Triathlon and running coaching built around your goals, your schedule and your life. From first finish line to world
         championship, you’ll have a coach and a team behind you.

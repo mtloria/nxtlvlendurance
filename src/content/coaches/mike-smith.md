@@ -3,6 +3,7 @@ name: Mike Smith
 order: 6
 role: Coach
 certification: "USAT Level I"
+email: mtsmith0810@gmail.com
 summary: "Went from couch to Ironman with a busy job and young family, and helps everyday athletes do the same."
 highlights:
   - "Ironman finisher"

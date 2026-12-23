@@ -19,11 +19,10 @@ export interface RaceCategory {
 }
 
 /** Shown above the schedule. Clear `seasonNote` once the dates below are current. */
-export const season = '2026';
-export const seasonNote = 'The 2026 season has wrapped. Next year’s schedule is on its way.';
+export const season = '2027';
+export const seasonNote = '';
 
 const shelbyville = 'https://www.trisignup.com/Race/KY/Shelbyville/2022ShelbyvilleTriathlonSeries';
-const tuxbro = 'http://www.tuxbro.com/triathlons.html';
 
 export const raceCategories: RaceCategory[] = [
   {
@@ -33,8 +32,8 @@ export const raceCategories: RaceCategory[] = [
     tables: [
       {
         races: [
-          { name: '70.3 Chattanooga', date: 'May 17th', url: 'https://www.ironman.com/im703-chattanooga' },
-          { name: '70.3 North Carolina', date: 'Oct. 17th', url: 'https://www.ironman.com/races/im703-north-carolina' },
+          { name: '70.3 Rockford', date: 'June 13th', url: 'https://www.ironman.com/races/im703-rockford-illinois' },
+          { name: '70.3 Michigan', date: 'Sept. 19th', url: 'https://www.ironman.com/races/im703-michigan' },
         ],
       },
     ],
@@ -47,7 +46,8 @@ export const raceCategories: RaceCategory[] = [
     tables: [
       {
         races: [
-          { name: 'Shelbyville Sprint Series #2', date: 'March 29th', url: shelbyville },
+          { name: 'Team Retreat', date: 'March 19-21st' },
+          { name: 'Shelbyville Sprint Series #2', date: 'March 21st', url: shelbyville },
         ],
         note: 'Nearby hotels: Holiday Inn, Tru by Hilton and Hilton Garden Inn. All are close to most group activities.',
       },
@@ -61,10 +61,8 @@ export const raceCategories: RaceCategory[] = [
     tables: [
       {
         races: [
-          { name: '70.3 Dallas', date: 'March 15th', url: 'https://www.ironman.com/races/im703-dallas-little-elm' },
-          { name: '70.3 Oceanside', date: 'March 28th', url: 'https://www.ironman.com/races/im703-oceanside' },
-          { name: '70.3 CDA', date: 'June 21st', url: 'https://www.ironman.com/races/im703-coeur-dalene' },
-          { name: '70.3 Muncie', date: 'July 11th', url: 'https://www.ironman.com/im703-muncie' },
+          { name: '70.3 Chattanooga', date: 'May 16th', url: 'https://www.ironman.com/races/im703-chattanooga' },
+          { name: '70.3 Muncie', date: 'July 10th', url: 'https://www.ironman.com/im703-muncie' },
         ],
       },
     ],
@@ -75,8 +73,8 @@ export const raceCategories: RaceCategory[] = [
     tables: [
       {
         races: [
-          { name: '70.3 WC Nice, France', date: 'Sept. 12-13th', url: 'https://www.ironman.com/im703-world-championship-2025' },
-          { name: 'IM Chattanooga', date: 'Sept. 27th', url: 'https://www.ironman.com/im-chattanooga' },
+          { name: '70.3 WC Chattanooga, TN', date: 'Aug. 28-29th', url: 'https://www.ironman.com/races/im703-world-championship-2027' },
+          { name: 'IM World Championship, Kona', date: 'Oct. 9th', url: 'https://www.ironman.com/races/im-world-championship-kona' },
         ],
       },
     ],
@@ -87,9 +85,9 @@ export const raceCategories: RaceCategory[] = [
     tables: [
       {
         races: [
-          { name: 'Mesa Marathon', date: 'Feb. 14th', url: 'https://mesamarathon.com/' },
-          { name: 'Carmel Marathon', date: 'April 18th', url: 'https://www.carmelmarathon.com/' },
-          { name: 'Monumental Marathon', date: 'Nov. 7th', url: 'https://monumentalmarathon.com/' },
+          { name: 'Boston Marathon', date: 'April 19th', url: 'https://www.baa.org/races/boston-marathon/' },
+          { name: 'Chicago Marathon', date: 'Oct. 10th', url: 'https://www.chicagomarathon.com/' },
+          { name: 'Monumental Marathon', date: 'Nov. 6th', url: 'https://monumentalmarathon.com/' },
         ],
       },
     ],
@@ -101,22 +99,18 @@ export const raceCategories: RaceCategory[] = [
       {
         heading: 'Local Races: Louisville',
         races: [
-          { name: 'Shelbyville Tri Series (3 races)', date: 'March 1st, 29th, & April 19th', url: shelbyville },
-          { name: 'Derby Mini & Full Marathon', date: 'April 25th', url: 'https://derbyfestivalmarathon.com/' },
-          { name: 'Tri Louisville', date: 'July 12th', url: 'https://www.magicsportsusa.com/events/tri-louisville' },
+          { name: 'Shelbyville Tri Series (3 races)', date: 'Feb. 28th, March 21st, & April 18th', url: shelbyville },
+          { name: 'Derby Mini & Full Marathon', date: 'April 24th', url: 'https://derbyfestivalmarathon.com/' },
+          { name: 'Tri Louisville', date: 'July 11th', url: 'https://www.magicsportsusa.com/events/tri-louisville' },
         ],
       },
       {
         heading: 'Local Races: Indianapolis',
-        races: [
-          { name: 'Indy Mini & Marathon', date: 'May 2nd', url: 'https://indymini.com/' },
-          { name: 'Eagle Creek Tri Series (3 Races)', date: 'July 18th, Aug. 1st & 22nd', url: tuxbro },
-          { name: 'Go Girl Tri', date: 'Aug 29th', url: tuxbro },
-        ],
+        races: [{ name: 'Muncie Tri Festival: Sprint, Olympic, 70.3', date: 'May 23rd', url: 'https://www.active.com/selma-in/duathlon/races/muncie-sprint-olympic-and-half-iron-triathlon-2027' }],
       },
       {
-        heading: 'Local Races: PNW',
-        races: [{ name: 'Napa Valley Marathon', date: 'March 1st', url: 'https://napavalleymarathon.org/' }],
+        heading: 'Local Races: Marietta',
+        races: [{ name: 'American TTT', date: 'May 21st-23rd', url: 'https://www.americantriple-t.com/' }],
       },
     ],
   },

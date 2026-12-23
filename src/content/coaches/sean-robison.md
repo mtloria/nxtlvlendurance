@@ -3,6 +3,7 @@ name: Sean Robison
 order: 5
 role: Coach
 certification: "USAT Level I"
+email: seanarobison@gmail.com
 summary: "A former college runner who loves the Olympic and 70.3 distances and purposeful, consistent training."
 highlights:
   - "Seven Ironman 70.3 finishes, including a World Championship"

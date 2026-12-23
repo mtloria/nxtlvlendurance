@@ -5,13 +5,21 @@ import CoachCard from './CoachCard.astro';
 interface Props {
   /** Coach id to leave out */
   exclude?: string;
+  /** Only the co-founders, or only the rest of the team. Leave out for everyone. */
+  group?: 'founders' | 'team';
 }
-const { exclude } = Astro.props;
-const coaches = (await getCollection('coaches', (c) => c.id !== exclude)).sort((a, b) => a.data.order - b.data.order);
+const { exclude, group } = Astro.props;
+const coaches = (
+  await getCollection(
+    'coaches',
+    (c) => c.id !== exclude && (!group || c.data.founder === (group === 'founders')),
+  )
+).sort((a, b) => a.data.order - b.data.order);
+const featured = group === 'founders';
 ---
 
-<ul>
-  {coaches.map((coach) => <li><CoachCard coach={coach} /></li>)}
+<ul class:list={{ featured }}>
+  {coaches.map((coach) => <li><CoachCard coach={coach} featured={featured} /></li>)}
   <slot />
 </ul>
 
@@ -21,5 +29,9 @@ const coaches = (await getCollection('coaches', (c) => c.id !== exclude)).sort((
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
     gap: clamp(36px, 4vw, 56px) clamp(18px, 2vw, 28px);
     list-style: none;
+  }
+  .featured {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(36px, 4vw, 56px) clamp(20px, 3vw, 40px);
   }
 </style>

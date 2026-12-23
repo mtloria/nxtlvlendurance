@@ -4,14 +4,17 @@ import { Image } from 'astro:assets';
 
 interface Props {
   coach: CollectionEntry<'coaches'>;
+  /** Larger card, used for the co-founders row */
+  featured?: boolean;
 }
-const { coach } = Astro.props;
-const { name, certification, summary, photo, photoFocus } = coach.data;
+const { coach, featured = false } = Astro.props;
+const { name, certification, summary, photo, photoFocus, founder } = coach.data;
 ---
 
-<a href={`/${coach.id}/`}>
+<a href={`/${coach.id}/`} class:list={{ featured }}>
   <div class="frame">
-    <Image src={photo} alt="" width={620} layout="constrained" sizes="(min-width: 1100px) 25vw, (min-width: 600px) 45vw, 92vw" style={`object-position:${photoFocus}`} />
+    {founder && <span class="badge">Co-founder</span>}
+    <Image src={photo} alt="" width={620} layout="constrained" sizes={featured ? '(min-width: 1100px) 33vw, (min-width: 700px) 45vw, 92vw' : '(min-width: 1100px) 25vw, (min-width: 600px) 45vw, 92vw'} style={`object-position:${photoFocus}`} />
   </div>
   <h3>{name}</h3>
   <p class="cert">{certification}</p>
@@ -24,6 +27,7 @@ const { name, certification, summary, photo, photoFocus } = coach.data;
     text-decoration: none;
   }
   .frame {
+    position: relative;
     overflow: hidden;
     margin-bottom: 18px;
     border-radius: var(--radius);
@@ -35,6 +39,26 @@ const { name, certification, summary, photo, photoFocus } = coach.data;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .badge {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--violet);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .featured h3 {
+    font-size: clamp(24px, 2.2vw, 30px);
+  }
+  .featured p {
+    font-size: 17px;
   }
   a:hover img {
     transform: scale(1.04);

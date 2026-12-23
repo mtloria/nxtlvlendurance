@@ -2,7 +2,9 @@
 name: Chris Arnold
 order: 3
 role: Head Coach
-certification: "USAT Level II · Co-founder · Mentor coach"
+founder: true
+certification: "USAT Level II · Mentor coach"
+email: chris.h.arnold@gmail.com
 summary: "Has guided athletes of every level, from first-time finishers to Kona and Boston qualifiers."
 highlights:
   - "Coached 6 Ironman World Championship qualifiers"

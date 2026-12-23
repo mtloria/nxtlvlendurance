@@ -3,6 +3,7 @@ name: Kyle Gabbard
 order: 7
 role: Coach
 certification: "USAT Level I · Pro triathlete"
+email: kylegabbardtri@gmail.com
 summary: "Focuses on patience, long-term development and injury prevention, so training stays a positive part of life."
 highlights:
   - "Races as a professional"

@@ -11,8 +11,29 @@ import ContactBand from '../components/ContactBand.astro';
     lead="We value education, collaboration and the highest level of coaching, and we hold ourselves to the same standard we set for our athletes. Message any coach directly from their page."
   />
   <section class="section wrap">
-    <h2 class="visually-hidden">All coaches</h2>
-    <CoachGrid />
+    <div class="group">
+      <h2>Our founders</h2>
+      <p class="lead">Justin, Amanda and Chris co-founded NXT LVL Endurance. They still coach athletes of their own and mentor the coaches on the team.</p>
+    </div>
+    <CoachGrid group="founders" />
+    <div class="group team">
+      <h2>Our coaches</h2>
+    </div>
+    <CoachGrid group="team" />
   </section>
   <ContactBand />
 </Layout>
+
+<style>
+  .group {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    margin-bottom: clamp(28px, 3vw, 44px);
+  }
+  .team {
+    margin-top: clamp(64px, 8vw, 112px);
+    padding-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+</style>

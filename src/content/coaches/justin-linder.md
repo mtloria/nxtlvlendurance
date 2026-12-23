@@ -2,7 +2,9 @@
 name: Justin Linder
 order: 1
 role: Head Coach
-certification: "USAT Level I · Co-founder · Mentor coach"
+founder: true
+certification: "USAT Level I · Mentor coach"
+email: justin.l.linder@gmail.com
 summary: "Balances family, a corporate career and racing, and helps you connect physical growth with mindset."
 highlights:
   - "Multi-year Boston Marathon finisher"
