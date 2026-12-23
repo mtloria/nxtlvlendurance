@@ -2,7 +2,7 @@
 name: Michelle Jeitler
 order: 8
 role: Coach
-certification: "USAT certified"
+certification: "USAT Level I"
 email: teamscience@live.com
 summary: "A working athlete who builds individualized, sustainable training for every age, pace and experience level."
 highlights:
