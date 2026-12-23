@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import beach from '../assets/photos/beach.jpg';
+import raceTent from '../assets/photos/race-tent.jpg';
 import { coachingServices, teamServices } from '../data/services';
 
 const link = (id: string) => `/contact-us/?interest=${id}`;
@@ -20,7 +20,7 @@ const link = (id: string) => `/contact-us/?interest=${id}`;
 </ul>
 
 <div class="team">
-  <Image src={beach} alt="Two NXT LVL teammates on the beach at a race weekend" width={1200} layout="constrained" sizes="(min-width: 900px) 50vw, 92vw" />
+  <Image src={raceTent} alt="NXT LVL athletes with race bibs gathered under the team tent" width={1200} layout="constrained" sizes="(min-width: 900px) 50vw, 92vw" />
   <div>
     <h3>Train with the team</h3>
     <ul>

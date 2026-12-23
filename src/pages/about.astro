@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBand from '../components/ContactBand.astro';
-import beach from '../assets/photos/beach.jpg';
+import niceBeach from '../assets/photos/nice-beach.jpg';
 import fallRoad from '../assets/photos/fall-road.jpg';
-import marbella from '../assets/photos/marbella.jpg';
+import teamShirts from '../assets/photos/team-shirts.jpg';
 
 const beliefs = [
   {
@@ -30,9 +30,9 @@ const beliefs = [
   <PageHero
     title="Built on relationships"
     lead="We believe performance is built on more than miles, watts and finish lines."
-    image={beach}
-    alt="Two NXT LVL teammates on the beach at a race weekend"
-    focus="50% 22%"
+    image={niceBeach}
+    alt="NXT LVL teammates on the beach in Nice, France, at the 70.3 World Championship"
+    focus="50% 72%"
   />
 
   <section class="section wrap split">
@@ -58,7 +58,7 @@ const beliefs = [
   </section>
 
   <section class="section wrap split flip">
-    <Image src={marbella} alt="Two NXT LVL teammates wearing race medals beside the Marbella sign in Spain" width={1200} layout="constrained" sizes="(min-width: 900px) 46vw, 92vw" />
+    <Image src={teamShirts} alt="The NXT LVL team together in matching team shirts" width={1200} layout="constrained" sizes="(min-width: 900px) 46vw, 92vw" />
     <div class="copy">
       <h2>Stronger in sport and in life</h2>
       <p>Long term success comes from consistency, patience and purposeful progression, not extremes.</p>
@@ -91,7 +91,7 @@ const beliefs = [
     object-position: 45% 60%;
   }
   .flip > img {
-    object-position: 100% 60%;
+    object-position: 50% 50%;
   }
   .copy {
     display: grid;

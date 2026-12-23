@@ -1,6 +1,6 @@
-import finish from '../assets/photos/finish.jpg';
-import run from '../assets/photos/run.jpg';
-import nightFinish from '../assets/photos/night-finish.jpg';
+import worldsNice from '../assets/photos/worlds-nice.jpg';
+import groupRun from '../assets/photos/group-run.jpg';
+import teamBanner from '../assets/photos/team-banner.jpg';
 
 /** `id` goes in the link to the contact form, which then preselects that service. */
 export const coachingServices = [
@@ -8,25 +8,25 @@ export const coachingServices = [
     id: 'multisport',
     title: 'Multisport coaching',
     text: 'Individualized swim, bike, run and strength coaching tailored to your schedule and goals.',
-    image: finish,
-    alt: 'NXT LVL athlete celebrating in the rain in front of a cheering crowd at an Ironman race',
-    focus: '50% 45%',
+    image: worldsNice,
+    alt: 'NXT LVL athletes wearing their medals after the 70.3 World Championship in Nice',
+    focus: '50% 40%',
   },
   {
     id: 'single-sport',
     title: 'Single sport coaching',
     text: 'Coaching for one sport, plus strength training, tailored to your schedule and goals.',
-    image: run,
-    alt: 'NXT LVL runner smiling mid-race',
-    focus: '45% 15%',
+    image: groupRun,
+    alt: 'NXT LVL athletes running together in team kit',
+    focus: '50% 40%',
   },
   {
     id: 'race-plan',
     title: 'Team race plans',
     text: 'A pre-made plan for one of our team races, with a monthly group call with a coach.',
-    image: nightFinish,
-    alt: 'NXT LVL athlete running toward the finish line at night',
-    focus: '50% 25%',
+    image: teamBanner,
+    alt: 'NXT LVL teammates in race kit under the team banner',
+    focus: '50% 50%',
   },
 ];
 

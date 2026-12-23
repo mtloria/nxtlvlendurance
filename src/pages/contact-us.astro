@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import raceMorning from '../assets/photos/race-morning.jpg';
+import startArch from '../assets/photos/start-arch.jpg';
 import { site } from '../config';
 ---
 
@@ -21,7 +21,7 @@ import { site } from '../config';
           Know who you want? <a class="text-link" href="/coaches/">Message a coach directly</a>
         </p>
         <SocialLinks />
-        <Image src={raceMorning} alt="NXT LVL athlete smiling before dawn on race morning" width={1000} layout="constrained" sizes="(min-width: 900px) 44vw, 92vw" />
+        <Image src={startArch} alt="NXT LVL athletes lined up under the start arch before dawn on race morning" width={1000} layout="constrained" sizes="(min-width: 900px) 44vw, 92vw" />
       </div>
       <ContactForm />
     </div>

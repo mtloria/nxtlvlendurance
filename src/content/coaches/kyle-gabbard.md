@@ -10,7 +10,7 @@ highlights:
   - "Five full Ironmans and nine 70.3s"
   - "Multiple-time Ironman World Championship qualifier"
 photo: ../../assets/coaches/kyle-gabbard.jpg
-photoFocus: 50% 15%
+photoFocus: 50% 10%
 instagram:
   handle: "@kylegabbardtri"
   url: https://www.instagram.com/kylegabbardtri/

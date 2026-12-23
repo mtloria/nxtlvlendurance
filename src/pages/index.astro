@@ -11,7 +11,7 @@ import ContactBand from '../components/ContactBand.astro';
 import bike from '../assets/photos/bike.jpg';
 import swim from '../assets/photos/swim.jpg';
 import bikeRoad from '../assets/photos/bike-road.jpg';
-import marathon from '../assets/photos/marathon.jpg';
+import teamTent from '../assets/photos/team-tent.jpg';
 import { getCollection } from 'astro:content';
 import { cta } from '../config';
 
@@ -37,8 +37,8 @@ const reasons = [
     text: 'Data, experience and proven endurance principles give you clear progression and confident race execution.',
   },
   {
-    image: marathon,
-    alt: 'NXT LVL runner smiling in a marathon pack',
+    image: teamTent,
+    alt: 'NXT LVL team under the team tent, holding first-place signs',
     title: 'A team that lifts you',
     text: 'We celebrate wins, support challenges and push each other forward. When one athlete succeeds, the entire team rises.',
   },
@@ -217,6 +217,9 @@ const reasons = [
   }
   .reasons li:nth-child(2) img {
     object-position: 50% 75%;
+  }
+  .reasons li:nth-child(3) img {
+    object-position: 50% 50%;
   }
   .reasons h3 {
     margin-bottom: 10px;
